@@ -1,90 +1,75 @@
-🔍 Port Scanner em Python (Multithread)
+# 🔍 Port Scanner em Python (Multithread)
 
-Um scanner de portas em Python, usando sockets e multithreading, capaz de identificar portas abertas em um domínio ou endereço IP e exibir o serviço mais comum associado a cada porta.
+Scanner de portas TCP em Python que usa `socket` e `threading` para identificar portas abertas em um IP ou domínio e mostrar o serviço mais comum associado a cada uma.
 
-🚀 Funcionalidades
+> **Por que isso importa para defesa:** saber quais portas estão expostas é o primeiro passo para reduzir a superfície de ataque, validar regras de firewall e confirmar o que um alerta de varredura no SIEM/IPS realmente viu.
 
-Escaneia um intervalo de portas definido pelo usuário
+## 🚀 Funcionalidades
 
-Usa multithreading para maior velocidade
+- Varredura de um intervalo de portas definido pelo usuário
+- Multithreading (uma thread por porta) para maior velocidade
+- Identificação de mais de 70 serviços comuns (SSH, RDP, SMB, LDAP, bancos de dados, Elasticsearch, Kibana, Docker API, WinRM...)
+- Aceita IP ou nome de domínio
+- Timeout de 0,5 s por porta para evitar travamentos
 
-Identifica serviços comuns associados às portas abertas
+## ▶️ Como usar
 
-Suporte a IP ou domínio
+```bash
+pip install pyfiglet
+python portsacan.py
+```
 
-Timeout configurado para evitar travamentos
+Exemplo de execução:
 
-🛠️ Tecnologias Utilizadas
+```text
+Digite o domínio ou IP para escanear: 127.0.0.1
+Porta inicial: 1
+Porta final: 1024
 
-Python 3
+Escaneando 127.0.0.1...
 
-socket (conexões de rede)
+[+] Porta 22 ABERTA → SSH – Acesso remoto seguro
+[+] Porta 80 ABERTA → HTTP – Serviço web
 
-threading (execução paralela)
+Scan finalizado.
+```
 
-🧠 Como funciona
+## 🧠 Como funciona
 
-O programa cria uma thread para cada porta
+1. O programa cria uma thread para cada porta do intervalo.
+2. Cada thread tenta uma conexão TCP com `connect_ex`.
+3. Se a conexão é aceita, a porta é marcada como aberta.
+4. O serviço é identificado por um dicionário de portas conhecidas.
 
-Cada thread tenta se conectar à porta usando socket
+## 🛠️ Tecnologias
 
-Se a conexão for bem-sucedida, a porta é considerada aberta
+Python 3 · `socket` · `threading` · `pyfiglet`
 
-O serviço é identificado através de um dicionário de portas comuns
+## 🗺️ Próximos passos
 
-⚠️ Aviso Legal
+- [ ] Argumentos de linha de comando (`argparse`) em vez de `input`
+- [ ] Limite de threads simultâneas (`ThreadPoolExecutor`)
+- [ ] Exportar resultado em JSON/CSV para importar em SIEM
+- [ ] Banner grabbing para confirmar o serviço
 
-Este projeto é apenas para fins educacionais.
-Utilize somente em redes e sistemas que você tem permissão para testar.
+## ⚠️ Aviso legal
 
-O uso indevido pode ser ilegal.
+Projeto para fins educacionais. Use apenas em redes e sistemas que você tem autorização para testar. Varredura sem permissão pode ser ilegal.
 
-📄 Licença
+## 📄 Licença
 
-Este projeto está sob a licença MIT.
-Sinta-se livre para usar, modificar e compartilhar.
+MIT.
 
-🔍 Python Port Scanner (Multithread)
+---
 
-A Python-based port scanner using sockets and multithreading, capable of identifying open ports on a domain or IP address and displaying the most common service associated with each port.
+# 🔍 Python Port Scanner (Multithread)
 
-🚀 Features
+A Python TCP port scanner using `socket` and `threading` that finds open ports on an IP address or domain and shows the most common service for each one.
 
-Scans a user-defined port range
+**Features:** user-defined port range, one thread per port, 70+ known services, IP or domain input, 0.5 s timeout.
 
-Uses multithreading for higher scanning speed
+**Usage:** `pip install pyfiglet` then `python portsacan.py`.
 
-Identifies common services associated with open ports
+**Legal notice:** for educational purposes only. Scan only networks and systems you are authorized to test.
 
-Supports IP address or domain name
-
-Configurable timeout to prevent hanging
-
-🛠️ Technologies Used
-
-Python 3
-
-socket (network connections)
-
-threading (parallel execution)
-
-🧠 How It Works
-
-The program creates one thread per port
-
-Each thread attempts to connect to the port using socket
-
-If the connection is successful, the port is considered open
-
-The service is identified using a dictionary of common ports
-
-⚠️ Legal Disclaimer
-
-This project is for educational purposes only.
-Use only on networks and systems you are authorized to test.
-
-Improper use may be illegal.
-
-📄 License
-
-This project is licensed under the MIT License.
+**License:** MIT.
